@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nurul — Portofolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Editorial, Handwritten & Technical Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Pinyon+Script&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Phosphor Icons for Crisp Editorial & Spatial UI Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'serif'],
+            script: ['"Pinyon Script"', 'cursive'],
+            display: ['"Syne"', 'sans-serif'],
+            hand: ['"Caveat"', 'cursive'],
+            sans: ['"Space Grotesk"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            blush: '#EED4DF',
+            blushSoft: '#F3DCE5',
+            mauve: '#A68C93',
+            mauveDeep: '#8C7279',
+            parchment: '#EFECE6',
+            ivory: '#F5F2EB',
+            espresso: '#232323',
+            obsidian: '#2B2A29',
+            burgundy: '#6B424E',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-base: #A68C93;
+      --paper-cream: #EFECE6;
+      --folder-pink: #EED4DF;
+      --mauve-taupe: #8C7279;
+      --ink-dark: #232323;
+      --burgundy-accent: #6B424E;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--ink-dark);
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 12% 18%, rgba(238, 212, 223, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 88% 28%, rgba(239, 236, 230, 0.35) 0%, transparent 48%),
+        radial-gradient(circle at 50% 85%, rgba(107, 66, 78, 0.35) 0%, transparent 55%);
+    }
+
+    /* Subtle Organic Paper Grain Overlay */
+    .paper-grain {
+      position: relative;
+    }
+    .paper-grain::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.26;
+      border-radius: inherit;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.45'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+      z-index: 1;
+    }
+
+    /* Spatial Glassmorphism */
+    .spatial-glass {
+      background: rgba(239, 236, 230, 0.65);
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      box-shadow: 
+        0 18px 40px -12px rgba(35, 35, 35, 0.22),
+        inset 0 1px 1px rgba(255, 255, 255, 0.85);
+    }
+
+    .spatial-glass-dark {
+      background: rgba(35, 35, 35, 0.72);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      border: 1px solid rgba(238, 212, 223, 0.28);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+    }
+
+    .spatial-glass-museum {
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 12px 32px rgba(35, 35, 35, 0.22);
+    }
+
+    /* Editorial Poster Frame (Inspired by image_25cfc5.jpg) */
+    .editorial-poster-frame {
+      border-radius: 0px;
+      border: 6px solid #EFECE6;
+      box-shadow: 
+        0 26px 64px -15px rgba(35, 35, 35, 0.42);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (max-width: 640px) {
+      .editorial-poster-frame {
+        border-width: 4px;
+      }
+    }
+
+    .cutout-sticker-shadow {
+      filter: drop-shadow(-3.5px 0px 0px #F7F4F6)
+              drop-shadow(3.5px 0px 0px #F7F4F6)
+              drop-shadow(0px -3.5px 0px #F7F4F6)
+              drop-shadow(0px 3.5px 0px #F7F4F6)
+              drop-shadow(0px 10px 18px rgba(35, 35, 35, 0.24));
+    }
+
+    .halftone-dots {
+      background-image: radial-gradient(rgba(35, 35, 35, 0.24) 1.05px, transparent 1.05px);
+      background-size: 4px 4px;
+    }
+
+    .hero-script-title {
+      font-family: 'Pinyon Script', 'Alex Brush', 'Great Vibes', cursive;
+      color: #630F22;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    /* Physical Die-Cut Folder Tabs */
+    .folder-tab-top {
+      position: relative;
+      border-radius: 22px 22px 0 0;
+      box-shadow: 0 -6px 18px rgba(35, 35, 35, 0.08);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    /* Open Scrapbook Center Gutter Shadow */
+    .book-spine-shadow {
+      background: linear-gradient(
+        90deg,
+        rgba(35, 35, 35, 0) 0%,
+        rgba(35, 35, 35, 0.05) 45%,
+        rgba(35, 35, 35, 0.16) 50%,
+        rgba(35, 35, 35, 0.05) 55%,
+        rgba(35, 35, 35, 0) 100%
+      );
+    }
+
+    /* Polaroid Frame & Masking Tape */
+    .polaroid-card {
+      background: #F5F2EB;
+      padding: 10px 10px 28px 10px;
+      box-shadow: 0 14px 28px -6px rgba(35, 35, 35, 0.28);
+      border: 1px solid rgba(35, 35, 35, 0.12);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .polaroid-card:hover {
+      transform: rotate(0deg) scale(1.03) translateY(-4px) !important;
+      z-index: 30;
+    }
+
+    .washi-tape {
+      background: rgba(238, 212, 223, 0.82);
+      backdrop-filter: blur(3px);
+      border-left: 1px dashed rgba(35, 35, 35, 0.22);
+      border-right: 1px dashed rgba(35, 35, 35, 0.22);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Barcode Visual Pattern */
+    .barcode-stripes {
+      background: repeating-linear-gradient(
+        90deg,
+        #232323 0px,
+        #232323 2px,
+        transparent 2px,
+        transparent 4px,
+        #232323 4px,
+        #232323 5px,
+        transparent 5px,
+        transparent 8px,
+        #232323 8px,
+        #232323 11px,
+        transparent 11px,
+        transparent 13px
+      );
+    }
+
+    /* 3D Coverflow Stage (Spatial Museum & Album Switcher) */
+    .coverflow-stage {
+      perspective: 1500px;
+      touch-action: pan-y;
+      user-select: none;
+    }
+    .coverflow-card {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, box-shadow 0.45s ease;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+    }
+    .coverflow-stage.is-dragging .coverflow-card {
+      transition: none;
+    }
+
+    /* Audio Equalizer Bars Animation */
+    @keyframes eqPulse {
+      0%, 100% { height: 22%; }
+      50% { height: 95%; }
+    }
+    .eq-bar {
+      animation: eqPulse 0.85s ease-in-out infinite;
+    }
+    .eq-paused .eq-bar {
+      animation-play-state: paused;
+      height: 20% !important;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #8C7279;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #EED4DF;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #EFECE6;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-burgundy selection:text-ivory pb-28">
+
+  <!-- =========================================================
+       TOP SPATIAL BROWSER BAR & NAVIGATION (Reference Image 1)
+       ========================================================= -->
+  <header class="sticky top-3 z-40 px-3 sm:px-6 max-w-6xl mx-auto">
+    <nav class="spatial-glass rounded-full px-3 py-2 sm:px-5 sm:py-2.5 flex items-center justify-between gap-2">
+      
+      <!-- Left Browser Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button onclick="navigateHistory(-1)" title="Bagian Sebelumnya" class="w-8 h-8 rounded-full bg-white/60 hover:bg-white flex items-center justify-center text-espresso transition shadow-sm">
+          <i class="ph ph-caret-left text-sm font-bold"></i>
+        </button>
+        <button onclick="navigateHistory(1)" title="Bagian Berikutnya" class="w-8 h-8 rounded-full bg-white/60 hover:bg-white flex items-center justify-center text-espresso transition shadow-sm">
+          <i class="ph ph-caret-right text-sm font-bold"></i>
+        </button>
+        <span class="hidden md:inline-flex items-center gap-1.5 ml-1 px-2.5 py-1 rounded-full bg-espresso/5 text-[11px] font-mono text-espresso/75">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          ARSIP v2.6
+        </span>
+      </div>
+
+      <!-- Center Spatial URL Pill & Section Quick Switcher -->
+      <div class="flex-1 max-w-xl bg-espresso/10 backdrop-blur-md rounded-full px-3 py-1.5 flex items-center justify-between gap-2 border border-white/40">
+        <div class="flex items-center gap-1.5 text-xs font-mono text-espresso/80 truncate">
+          <i class="ph-fill ph-lock-key text-espresso/60"></i>
+          <span class="font-semibold">nurulzaahiya.space</span>
+          <span id="currentRouteLabel" class="hidden sm:inline text-espresso/60">/beranda</span>
+        </div>
+
+        <!-- Desktop Compact Nav Links -->
+        <div class="hidden lg:flex items-center gap-1">
+          <a href="#beranda" data-nav="beranda" class="nav-pill px-2.5 py-0.5 rounded-full text-xs font-medium bg-espresso text-ivory shadow-sm transition">Beranda</a>
+          <a href="#tentang" data-nav="tentang" class="nav-pill px-2.5 py-0.5 rounded-full text-xs font-medium text-espresso/80 hover:text-espresso transition">Tentang</a>
+          <a href="#riwayat" data-nav="riwayat" class="nav-pill px-2.5 py-0.5 rounded-full text-xs font-medium text-espresso/80 hover:text-espresso transition">Riwayat</a>
+          <a href="#portofolio" data-nav="portofolio" class="nav-pill px-2.5 py-0.5 rounded-full text-xs font-medium text-espresso/80 hover:text-espresso transition">Karya</a>
+          <a href="#materi" data-nav="materi" class="nav-pill px-2.5 py-0.5 rounded-full text-xs font-medium text-espresso/80 hover:text-espresso transition">Materi 3D</a>
+          <a href="#musik" data-nav="musik" class="nav-pill px-2.5 py-0.5 rounded-full text-xs font-medium text-espresso/80 hover:text-espresso transition">Musik</a>
+          <a href="#kontak" data-nav="kontak" class="nav-pill px-2.5 py-0.5 rounded-full text-xs font-medium text-espresso/80 hover:text-espresso transition">Kontak</a>
+        </div>
+
+        <button onclick="copyPortfolioUrl()" title="Salin Tautan Portofolio" class="text-espresso/75 hover:text-espresso transition p-1">
+          <i class="ph ph-link text-sm"></i>
+        </button>
+      </div>
+
+      <!-- Right Action / Mini Music Toggle & Mobile Menu Button -->
+      <div class="flex items-center gap-1.5">
+        <a
+          href="#musik"
+          id="navAudioBtn"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-burgundy text-ivory text-xs font-mono hover:bg-espresso transition shadow-sm"
+        >
+          <i class="ph-fill ph-spotify-logo text-sm text-blush"></i>
+          <span class="hidden sm:inline">Spotify</span>
+        </a>
+          <i id="navAudioIcon" class="ph-fill ph-play text-xs text-blush"></i>
+          <span class="hidden sm:inline" id="navAudioLabel">Lo-Fi Off</span>
+        </button>
+        <button id="mobileMenuBtn" onclick="toggleMobileDrawer()" class="lg:hidden w-8 h-8 rounded-full bg-white/75 hover:bg-white flex items-center justify-center text-espresso transition">
+          <i class="ph ph-list text-base"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Floating Glass Menu Drawer -->
+    <div id="mobileDrawer" class="hidden lg:hidden mt-2 spatial-glass rounded-3xl p-4 flex-col gap-2">
+      <div class="grid grid-cols-2 gap-2 text-xs font-medium">
+        <a href="#beranda" onclick="toggleMobileDrawer()" class="p-2.5 rounded-2xl bg-ivory/80 hover:bg-white flex items-center gap-2"><span class="font-mono text-burgundy">01</span> Beranda</a>
+        <a href="#tentang" onclick="toggleMobileDrawer()" class="p-2.5 rounded-2xl bg-ivory/80 hover:bg-white flex items-center gap-2"><span class="font-mono text-burgundy">02</span> Tentang Saya</a>
+        <a href="#riwayat" onclick="toggleMobileDrawer()" class="p-2.5 rounded-2xl bg-ivory/80 hover:bg-white flex items-center gap-2"><span class="font-mono text-burgundy">03</span> Riwayat & Edu</a>
+        <a href="#portofolio" onclick="toggleMobileDrawer()" class="p-2.5 rounded-2xl bg-ivory/80 hover:bg-white flex items-center gap-2"><span class="font-mono text-burgundy">04</span> Portofolio</a>
+        <a href="#materi" onclick="toggleMobileDrawer()" class="p-2.5 rounded-2xl bg-blush hover:bg-blushSoft flex items-center gap-2 font-semibold"><span class="font-mono text-burgundy">05</span> Materi 3D</a>
+        <a href="#musik" onclick="toggleMobileDrawer()" class="p-2.5 rounded-2xl bg-blush hover:bg-blushSoft flex items-center gap-2 font-semibold"><span class="font-mono text-burgundy">06</span> Pemutar Lagu</a>
+        <a href="#kontak" onclick="toggleMobileDrawer()" class="col-span-2 p-2.5 rounded-2xl bg-espresso text-ivory flex items-center justify-center gap-2"><span class="font-mono text-blush">07</span> Kontak &amp; Sosial Media</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-3 sm:px-6 pt-5 space-y-16 sm:space-y-24">
+
+    <!-- =========================================================
+         1. HALAMAN UTAMA (HERO SECTION — MIRROR EDITORIAL & BOTTOM DOCK)
+         ========================================================= -->
+    <section id="beranda" class="scroll-mt-24">
+      <div class="rounded-[26px] sm:rounded-[34px] overflow-visible shadow-[0_26px_64px_-15px_rgba(35,35,35,0.42)] border border-white/35 bg-[#5E3A36] relative">
+        
+        <!-- Main Full-Bleed Mirror Portrait & Spotlight Canvas (Gambar utama dipertahankan) -->
+        <div class="relative min-h-[550px] sm:min-h-[610px] w-full overflow-hidden rounded-t-[26px] sm:rounded-t-[34px] flex flex-col justify-between p-4 sm:p-8 select-none z-10">
+          
+          <!-- Warm Mirror / Editorial Portrait Background (Tidak diubah) -->
+          <img 
+            src="assets/me.jpeg" 
+            onerror="this.src='https://placehold.co/1200x700/6B424E/EFECE6?text=Nurul+Zaahiyatul+Khairi'"
+            alt="Potret Editorial Nurul Zaahiyatul Khairi" 
+            class="absolute inset-0 w-full h-full object-cover object-center scale-[1.02] brightness-[0.94] contrast-[1.04] z-0"
+          />
+
+          <!-- Warm Copper/Burgundy & Soft Vignette Overlays -->
+          <div class="absolute inset-0 bg-gradient-to-r from-[#3A2320]/50 via-[#5E3A36]/20 to-[#2D1917]/70 pointer-events-none z-[1]"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#5E3A36]/80 via-transparent to-[#2A1918]/35 pointer-events-none z-[1]"></div>
+
+          <!-- Top Bar: Left Hamburger Menu Button + Right Pill Search Bar -->
+          <div class="relative z-20 flex items-center justify-between gap-3">
+            <!-- Top-Left Menu Icon Button -->
+            <button 
+              onclick="toggleMobileDrawer()" 
+              aria-label="Buka Menu Navigasi"
+              class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-black/25 hover:bg-black/45 backdrop-blur-md text-ivory flex flex-col items-center justify-center gap-1.5 transition border border-white/20 shadow-md shrink-0"
+            >
+              <span class="w-5 h-[2px] bg-ivory rounded-full"></span>
+              <span class="w-5 h-[2px] bg-ivory rounded-full"></span>
+              <span class="w-5 h-[2px] bg-ivory rounded-full"></span>
+            </button>
+
+           
+          </div>
+
+          <!-- Middle & Lower Foreground Elements -->
+          <div class="relative z-20 grid grid-cols-1 md:grid-cols-12 items-end gap-6 pt-12 sm:pt-20 pb-4">
+            
+            <!-- Lower-Left Floating Profile Pill Badge (Avatar bulat dinaikkan lapisannya agar tidak tertimpa) -->
+            <div class="md:col-span-5 flex items-center relative z-30">
+              <a 
+                href="#tentang" 
+                class="relative z-30 inline-flex items-center gap-3 bg-parchment/90 hover:bg-parchment backdrop-blur-md rounded-2xl px-3.5 py-2.5 shadow-xl border border-white/80 transition group"
+              >
+                <img 
+                  src="assets/mered.jpeg" 
+                  onerror="this.src='https://placehold.co/80x80/EED4DF/232323?text=NZ'"
+                  alt="Avatar Nurul Zaahiyatul Khairi" 
+                  class="relative z-40 w-11 h-11 rounded-full object-cover border-2 border-white shadow-md shrink-0"
+                />
+                <div class="leading-tight pr-1">
+                  <span class="block font-sans font-bold text-xs sm:text-sm text-espresso group-hover:text-burgundy transition">
+                    Nurul Zaahiyatul Khairi
+                  </span>
+                  <span class="block font-mono text-[11px] text-espresso/75 mt-0.5">
+                    @nurlkhairi • Pontianak
+                  </span>
+                </div>
+              </a>
+            </div>
+
+            <!-- Right-Side Editorial Spotlight Block -->
+            <div class="md:col-span-7 flex flex-col md:items-end text-left md:text-right space-y-2.5 text-ivory relative z-20">
+              <span class="font-hand text-xl sm:text-2xl text-ivory/95 tracking-wide drop-shadow">
+                Halo! Selamat Datang, namaku
+              </span>
+
+              <h1 class="font-display text-2xl sm:text-4xl lg:text-[40px] font-extrabold uppercase tracking-tight leading-[1.05] text-ivory drop-shadow-md">
+                NURUL ZAAHIYATUL KHAIRI
+              </h1>
+
+              <div class="space-y-1 drop-shadow max-w-xl">
+                <p class="font-sans text-xs sm:text-sm font-semibold text-ivory/95 uppercase tracking-wider">
+                  MAHASISWA SISTEM INFORMASI <span class="text-blush mx-1">|</span> <span class="font-normal text-ivory/90">UNIVERSITAS TANJUNGPURA</span>
+                </p>
+                <p class="font-sans text-xs text-ivory/85 leading-relaxed">
+                  a person who still has no idea what's going on
+                </p>
+              </div>
+
+              <!-- High-Contrast Pill CTA Buttons (Kontak & CV + Putar Lagu) -->
+              <div class="pt-1 flex flex-wrap md:justify-end items-center gap-2.5">
+                <a 
+                  href="#kontak" 
+                  class="inline-flex items-center gap-3 bg-parchment hover:bg-white text-espresso rounded-full pl-5 pr-1.5 py-1.5 shadow-xl border border-white/80 transition group"
+                >
+                  <span class="font-sans font-bold text-xs sm:text-sm tracking-tight">
+                    Hubungi Saya
+                  </span>
+                  <span class="w-8 h-8 rounded-full bg-espresso group-hover:bg-burgundy text-ivory flex items-center justify-center transition shadow">
+                    <i class="ph-fill ph-arrow-up-right text-xs"></i>
+                  </span>
+                </a>
+
+              
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Bottom Warm Burgundy/Brown Navigation Dock Strip -->
+        <div class="bg-[#6B424E] rounded-b-[26px] sm:rounded-b-[34px] px-4 sm:px-7 py-3 sm:py-3.5 flex flex-col lg:flex-row items-center justify-between gap-3 lg:gap-6 border-t border-white/15 text-ivory relative z-30">
+          
+          <!-- Left Editorial Tagline -->
+          <div class="hidden sm:block max-w-[235px] leading-snug shrink-0">
+            <p class="font-serif italic text-xs sm:text-sm text-ivory/90">
+              Berusaha untuk menjadi lebih baik.
+            </p>
+          </div>
+
+          <!-- Aligned Single-Line Horizontal Navigation Items -->
+          <nav aria-label="Navigasi Utama Halaman Depan" class="w-full lg:w-auto flex flex-wrap sm:flex-nowrap items-center justify-center lg:justify-end gap-2 sm:gap-4 lg:gap-5">
+            <a href="#tentang" class="inline-flex items-center justify-center whitespace-nowrap font-sans text-xs sm:text-sm font-medium text-ivory/90 hover:text-blush transition px-2.5 py-1.5 rounded-full">
+              Tentang Saya
+            </a>
+
+            <a href="#portofolio" class="inline-flex items-center justify-center whitespace-nowrap font-sans text-xs sm:text-sm font-medium text-ivory/90 hover:text-blush transition px-2.5 py-1.5 rounded-full">
+              Proyek &amp; Karya
+            </a>
+
+            <!-- Center Circular Avatar + HOME aligned on a clean horizontal baseline -->
+            <a href="#beranda" class="relative z-40 inline-flex items-center gap-2 whitespace-nowrap font-mono text-xs font-bold tracking-wider text-ivory hover:text-blush transition px-2.5 py-1 rounded-full">
+              <img 
+                src="assets/mered.jpeg" 
+                onerror="this.src='https://placehold.co/80x80/EED4DF/232323?text=NZ'"
+                alt="Avatar Home Nurul" 
+                class="relative z-50 w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover border border-white/80 shadow shrink-0"
+              />
+              <span>HOME</span>
+            </a>
+
+            <!-- Highlighted "Tentang Saya" Pill aligned evenly on the same baseline -->
+            
+            <a href="#materi" class="inline-flex items-center justify-center whitespace-nowrap font-sans text-xs sm:text-sm font-medium text-ivory/90 hover:text-blush transition px-2.5 py-1.5 rounded-full">
+              Catatan PARTISI
+            </a>
+
+            <a href="#kontak" class="inline-flex items-center justify-center whitespace-nowrap font-sans text-xs sm:text-sm font-medium text-ivory/90 hover:text-blush transition px-2.5 py-1.5 rounded-full">
+              Kontak
+            </a>
+          </nav>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. TENTANG SAYA (OPEN 3D SCRAPBOOK SPREAD)
+         ========================================================= -->
+    <section id="tentang" class="scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-3 px-1">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-ivory/85">BAGIAN 02 // TENTANG SAYA</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-ivory tracking-tight">
+            Tentang <span class="font-serif italic font-normal text-blush">Saya &amp; Ketertarikan</span>
+          </h2>
+        </div>
+        <!-- Scrapbook Page Switcher Controls -->
+        <div class="flex items-center gap-2">
+          <button onclick="switchScrapbookPage(0)" id="sbBtn0" class="sb-tab-btn px-4 py-1.5 rounded-full text-xs font-mono bg-espresso text-ivory shadow transition">
+            Hal. 01: Sekilas Tentang Saya
+          </button>
+          <button onclick="switchScrapbookPage(1)" id="sbBtn1" class="sb-tab-btn px-4 py-1.5 rounded-full text-xs font-mono bg-ivory/80 text-espresso hover:bg-white transition">
+            Hal. 02: Hobi &amp; Ketertarikan
+          </button>
+        </div>
+      </div>
+
+      <!-- Open Book Container with Stacked Page Edges -->
+      <div class="relative mx-auto max-w-5xl">
+        <div class="hidden md:block absolute inset-y-3 -left-3 w-4 bg-[#D8D2C9] rounded-l-2xl border-l border-espresso/20 shadow-md"></div>
+        <div class="hidden md:block absolute inset-y-1.5 -left-1.5 w-3 bg-[#E5E0D8] rounded-l-2xl border-l border-espresso/15"></div>
+        <div class="hidden md:block absolute inset-y-3 -right-3 w-4 bg-[#D8D2C9] rounded-r-2xl border-r border-espresso/20 shadow-md"></div>
+        <div class="hidden md:block absolute inset-y-1.5 -right-1.5 w-3 bg-[#E5E0D8] rounded-r-2xl border-r border-espresso/15"></div>
+
+        <!-- Main Open Notebook Spread -->
+        <div class="bg-parchment paper-grain rounded-[28px] shadow-2xl border border-espresso/20 relative overflow-hidden">
+          <div class="hidden lg:block absolute inset-y-0 left-1/2 -translate-x-1/2 w-12 book-spine-shadow pointer-events-none z-20"></div>
+
+          <!-- SPREAD 1: Profil -->
+          <div id="scrapbookPage0" class="grid grid-cols-1 lg:grid-cols-2">
+            <!-- Left Page -->
+            <div class="p-6 sm:p-10 space-y-6 relative border-b lg:border-b-0 lg:border-r border-espresso/15">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] text-espresso/60">HAL. 01 / 02</span>
+              </div>
+
+              <h3 class="font-display text-2xl sm:text-3xl font-bold leading-tight text-espresso">
+                Halo! <span class="font-serif italic font-normal text-burgundy text-4xl">salam kenal </span>
+              </h3>
+
+              <p class="text-sm sm:text-[15px] leading-relaxed text-espresso/85">
+                Saya <strong>Nurul Zaahiyatul Khairi</strong>, mahasiswa <strong>Sistem Informasi</strong> semester awal yang lagi sibuk mengeksplorasi dunia IT sambil nyari jalan ninja bertahan hidup di kampus. Hari-hariku biasanya diisi dengan belajar hal baru, eksperimen ide, dan sesekali panik ngejar deadline hihi.
+              </p>
+
+              <!-- Handwritten Curved Arrow & Note -->
+              <div class="pt-2 flex items-center gap-3">
+                <svg class="w-12 h-10 text-burgundy shrink-0" viewBox="0 0 60 50" fill="none">
+                  <path d="M6 8C14 30 34 38 52 34M52 34L43 27M52 34L44 42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <p class="font-hand text-xl text-espresso leading-snug">
+                  "Jangan takut mencoba hal baru, jadi jalanin aja dulu."
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- SPREAD 2: HOBI & SISI KREATIF -->
+          <div id="scrapbookPage1" class="hidden grid-cols-1 lg:grid-cols-2">
+            <div class="p-6 sm:p-10 space-y-5 border-b lg:border-b-0 lg:border-r border-espresso/15">
+              <div class="flex items-center justify-between">
+                <span class="font-hand text-2xl text-burgundy font-bold">Di luar layar kode... 🎨</span>
+                <span class="font-mono text-[11px] text-espresso/60">HAL. 02 / 02</span>
+              </div>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-espresso">
+                Ketelitian dalam <span class="font-serif italic font-normal text-burgundy text-4xl">melukis &amp; meracik</span> rasa.
+              </h3>
+              <p class="text-sm sm:text-[15px] leading-relaxed text-espresso/85">
+                Sejujurnya saya suka melukis atau menggambar saat SD, namun hanya sekedar suka tapi tidak terbilang bisa dan pandai dalam hal tersebut. Karena hal tersebut, diwaktu luang saya suka menikmati <strong>melukis (paint-by-numbers)</strong> yang melatih kesabaran terhadap detail warna, serta <strong>eksperimen memasak &amp; baking</strong>, biasanya karna lewat fyp Tiktok hehe
+              </p>
+              <div class="p-4 rounded-2xl bg-blush/50 border border-burgundy/25">
+                <p class="font-hand text-xl text-espresso">
+                  Sebenarnya kalau dibilang bisa sih enggak, makanya ini hanya sekedar hobi 
+                </p>
+              </div>
+            </div>
+
+            <div class="p-6 sm:p-10 bg-blush/25 flex flex-col justify-between gap-4">
+              <div class="grid grid-cols-2 gap-4 items-center">
+                <div class="polaroid-card -rotate-2">
+                  <img src="assets/pbn.jpeg" alt="Hobi Melukis" class="w-full h-32 object-cover"/>
+                  <p class="font-hand text-lg text-center mt-2 text-espresso">mengisi waktu luang</p>
+                </div>
+                <div class="polaroid-card rotate-2">
+                  <img src="assets/nyam.jpeg" alt="Hobi Baking" class="w-full h-32 object-cover"/>
+                  <p class="font-hand text-lg text-center mt-2 text-espresso">nyam nyam</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. PENGALAMAN & RIWAYAT (STACKED PHYSICAL FILE FOLDERS)
+         Updated with New Palette: Blush (#EED4DF), Warm Cream (#EFECE6), Charcoal (#232323)
+         ========================================================= -->
+    <section id="riwayat" class="scroll-mt-24">
+      <div class="mb-8 px-1">
+        <span class="font-mono text-xs uppercase tracking-widest text-ivory/85">BAGIAN 03 // ARSIP PERJALANAN</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-ivory tracking-tight">
+          Pengalaman &amp; <span class="font-serif italic font-normal text-blush">Riwayat Pendidikan</span>
+        </h2>
+        <p class="text-sm text-ivory/85 mt-1">Klik setiap tab map arsip di bawah ini untuk membuka detail perjalanan akademik, organisasi, dan pencapaian.</p>
+      </div>
+
+      <!-- Stacked Manila Folder System -->
+      <div class="relative max-w-5xl mx-auto pt-4">
+        
+        <!-- Realistic Black Metallic Binder Clip on Top-Right Edge -->
+        <div class="hidden sm:flex flex-col items-center absolute -top-3 right-8 z-30 pointer-events-none select-none" aria-hidden="true">
+          <div class="w-7 h-7 border-2 border-espresso rounded-t-full -mb-2"></div>
+          <div class="w-12 h-7 bg-espresso rounded-sm shadow-lg border-t border-zinc-600 flex items-center justify-center">
+            <div class="w-8 h-0.5 bg-zinc-600"></div>
+          </div>
+        </div>
+
+        <!-- Folder Tab Selector Strip -->
+        <div class="grid grid-cols-3 gap-1.5 sm:gap-3 px-2 sm:px-6 relative z-20">
+          <button onclick="selectHistoryFolder(0)" id="folderTab0" class="folder-tab-top paper-grain bg-blush text-espresso py-3 sm:py-4 px-3 sm:px-6 text-left border-t border-x border-espresso/20 translate-y-0">
+            <span class="block font-mono text-[10px] sm:text-xs text-burgundy font-bold">TAB 01</span>
+            <span class="font-display font-bold text-sm sm:text-lg leading-tight block">Pendidikan</span>
+          </button>
+
+          <button onclick="selectHistoryFolder(1)" id="folderTab1" class="folder-tab-top paper-grain bg-parchment text-espresso py-3 sm:py-4 px-3 sm:px-6 text-left border-t border-x border-espresso/20 translate-y-2 opacity-85 hover:opacity-100">
+            <span class="block font-mono text-[10px] sm:text-xs text-burgundy font-bold">TAB 02</span>
+            <span class="font-display font-bold text-sm sm:text-lg leading-tight block">Organisasi &amp; Panitia</span>
+          </button>
+
+          <button onclick="selectHistoryFolder(2)" id="folderTab2" class="folder-tab-top paper-grain bg-espresso text-ivory py-3 sm:py-4 px-3 sm:px-6 text-left border-t border-x border-blush/25 translate-y-2 opacity-85 hover:opacity-100">
+            <span class="block font-mono text-[10px] sm:text-xs text-blush font-bold">TAB 03</span>
+            <span class="font-display font-bold text-sm sm:text-lg leading-tight block">Pencapaian</span>
+          </button>
+        </div>
+
+        <!-- Active Folder Body Container -->
+        <div id="folderBodyContainer" class="paper-grain bg-blush text-espresso rounded-3xl p-6 sm:p-10 shadow-2xl border border-espresso/20 relative z-10 transition-colors duration-500">
+          
+          <!-- Folder Content 0: Pendidikan -->
+          <div id="folderContent0" class="space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-espresso/15 pb-4">
+              <div>
+                <span class="font-mono text-xs uppercase tracking-widest text-burgundy font-bold">DOKUMEN PENDIDIKAN // 01</span>
+                <h3 class="font-display text-2xl sm:text-3xl font-extrabold">Jejak Akademik</h3>
+              </div>
+              <span class="font-mono text-xs bg-ivory/80 text-espresso px-3 py-1 rounded-full border border-espresso/15">PONTIANAK, KALBAR</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div class="bg-ivory rounded-2xl p-5 border border-espresso/15 shadow-sm text-espresso">
+                <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-espresso text-blush">Sekarang</span>
+                <h4 class="font-display text-xl font-bold mt-3">S1 Sistem Informasi</h4>
+                <p class="text-sm font-medium text-burgundy mt-0.5">Universitas Tanjungpura</p>
+                <p class="text-xs sm:text-sm text-espresso/80 mt-3 leading-relaxed">
+                  Masih mahasiswa baru yang berusaha beradaptasi dengan lingkungan yang dar der dor, bismillah IPK 4.00
+                </p>
+              </div>
+
+              <div class="bg-ivory rounded-2xl p-5 border border-espresso/15 shadow-sm text-espresso">
+                <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-blush text-burgundy font-bold">Alumni</span>
+                <h4 class="font-display text-xl font-bold mt-3">SMAN 7 Pontianak</h4>
+                <p class="text-sm font-medium text-burgundy mt-0.5">Sekolah Menengah Atas • Pontianak</p>
+                <p class="text-xs sm:text-sm text-espresso/80 mt-3 leading-relaxed">
+                  Sekolah yang tidak ada di dalam pikiran saat akan mendaftar SMA, tapi siapa sangka banyak bertemu teman dan lingkungan yang suportif dan pada akhirnya keterima SNBP.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Folder Content 1: Organisasi & Kepanitiaan -->
+          <div id="folderContent1" class="hidden space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-espresso/15 pb-4">
+              <div>
+                <span class="font-mono text-xs uppercase tracking-widest text-burgundy font-bold">DOKUMEN KONTRIBUSI // 02</span>
+                <h3 class="font-display text-2xl sm:text-3xl font-extrabold">Organisasi &amp; Kepanitiaan</h3>
+              </div>
+              <span class="font-mono text-xs bg-blush text-espresso px-3 py-1 rounded-full">KELUAR DARI ZONA NYAMAN</span>
+            </div>
+
+              <div class="bg-ivory rounded-2xl p-5 border border-espresso/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-espresso">
+                <div>
+                  <span class="font-mono text-[11px] text-burgundy font-bold">DANA USAHA &amp; LOGISTIK</span>
+                  <h4 class="font-display text-xl font-bold">INFEST 2027</h4>
+                  <p class="text-xs sm:text-sm text-espresso/80 mt-1">Mencari pendapatan serta menjamin logistik untuk keperluan acara.</p>
+                </div>
+                <span class="shrink-0 font-mono text-xs px-3 py-1.5 rounded-full bg-blush text-espresso font-semibold">Kepanitiaan</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Folder Content 2: Prestasi & Sertifikasi (Dark Charcoal Obsidian Theme like image_25cfc5.jpg) -->
+          <div id="folderContent2" class="hidden space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-blush/20 pb-4">
+              <div>
+                <span class="font-mono text-xs uppercase tracking-widest text-blush font-bold">DOKUMEN PENCAPAIAN // 03</span>
+                <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-ivory">Pencapaian</h3>
+              </div>
+             </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="bg-obsidian rounded-2xl p-5 border border-blush/20 text-ivory">
+                <i class="ph-fill ph-medal text-2xl text-blush mb-2"></i>
+                <h4 class="font-display text-lg font-bold text-blush">Peserta OSN 2025</h4>
+                <p class="text-xs text-ivory/80 mt-1.5 leading-relaxed">Mengikuti olimpiade sains nasional pada tahun 2025 dibidang matematika.</p>
+              </div>
+              <div class="bg-obsidian rounded-2xl p-5 border border-blush/20 text-ivory">
+                <i class="ph-fill ph-certificate text-2xl text-blush mb-2"></i>
+                <h4 class="font-display text-lg font-bold text-blush">Bussiness Plan IT</h4>
+                <p class="text-xs text-ivory/80 mt-1.5 leading-relaxed">Bersama teman-teman membuat bisnis plan IT dengan kategori information broker.</p>
+              </div>
+              <div class="bg-obsidian rounded-2xl p-5 border border-blush/20 text-ivory">
+                <i class="ph-fill ph-brackets-curly text-2xl text-blush mb-2"></i>
+                <h4 class="font-display text-lg font-bold text-blush">Web Pribadi</h4>
+                <p class="text-xs text-ivory/80 mt-1.5 leading-relaxed">Membuat web pribadi.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. PROYEK / KARYA PORTOFOLIO (EDITORIAL SHOWCASE GRID)
+         ========================================================= -->
+    <section id="portofolio" class="scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-3 px-1">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-ivory/85">BAGIAN 04 // KURASI KARYA</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-ivory tracking-tight">
+            Proyek &amp; <span class="font-serif italic font-normal text-blush">Eksplorasi Karya</span>
+          </h2>
+        </div>
+        <span class="font-mono text-xs bg-espresso text-blush px-4 py-1.5 rounded-full">
+          Beberapa Proyek
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Project 1 -->
+        <article class="paper-grain bg-parchment rounded-[28px] overflow-hidden border border-espresso/20 shadow-xl flex flex-col justify-between group">
+          <div class="relative h-52 overflow-hidden bg-espresso">
+            <img src="assets/sunly.jpeg" onerror="this.src='https://placehold.co/600x400/232323/EED4DF?text=Sistem+Informasi+Logistik'" alt="Sistem Informasi Logistik" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-90" />
+            <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-espresso/85 text-blush font-mono text-[11px]">
+              01 // BUSSINESS PLAN IT
+            </div>
+          </div>
+          <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-espresso">SunlyCare</h3>
+              <p class="text-xs sm:text-sm text-espresso/80 mt-2 leading-relaxed">
+                Website yang dapat membantu penggunanya untuk memberikan informasi produk yang sesuai dengan kebutuhannya.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-espresso/10 flex items-center justify-between">
+              <div class="flex gap-1.5">
+                
+              </div>
+              <button onclick="openProjectDetail(0)" class="text-xs font-mono font-bold text-burgundy hover:underline flex items-center gap-1">
+                <span>Detail</span> <i class="ph ph-arrow-up-right"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="paper-grain bg-blush rounded-[28px] overflow-hidden border border-espresso/20 shadow-xl flex flex-col justify-between group">
+          <div class="relative h-52 overflow-hidden bg-espresso">
+            <img src="assets/w.png" onerror="this.src='https://placehold.co/600x400/6B424E/EFECE6?text=UV-Care+Skin+UI'" alt="Platform Analisis Kulit" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-90" />
+            <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-espresso/85 text-blush font-mono text-[11px]">
+              02 // WEB PRIBADI
+            </div>
+          </div>
+          <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-espresso">Website Portofolio</h3>
+              <p class="text-xs sm:text-sm text-espresso/80 mt-2 leading-relaxed">
+                Website pribadi yang berisi sekilas tentang diri, riwayat pendidikan, pengalaman, dan karya.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-espresso/15 flex items-center justify-between">
+              <div class="flex gap-1.5">
+                <span class="px-2.5 py-0.5 rounded bg-ivory text-espresso font-mono text-[10px] font-bold">VS Code</span>
+              </div>
+              <button onclick="openProjectDetail(1)" class="text-xs font-mono font-bold text-burgundy hover:underline flex items-center gap-1">
+                <span>Detail</span> <i class="ph ph-arrow-up-right"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. RUANG MATERI & DOKUMENTASI — SPATIAL 3D COVERFLOW STAGE
+         Inspired directly by Reference Image 2 (image_25d346.jpg — ArtMuseum.com Spatial Gallery)
+         Contains:
+         - Bagian Pertama (3 Sub-bagian Materi: 01, 02, 03)
+         - Bagian Kedua (2 Sub-bagian Materi + Dokumentasi Foto: 04 [2.1], 05 [2.2])
+         - Full Swipe/Drag Left-Right, Keyboard Arrows, Side Card Click & Expand Modal
+         ========================================================= -->
+    <section id="materi" class="scroll-mt-24 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 px-1">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-ivory/85">BAGIAN 05 // HALAMAN KHUSUS CATATN PARTISI</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-ivory tracking-tight">
+            Spatial <span class="font-serif italic font-normal text-blush">Materi &amp; Dokumentasi</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-ivory/90 mt-1 max-w-2xl">
+            Geser ke kanan atau kiri pada panggung galeri 3D di bawah ini untuk menjelajahi materi <strong>PARTISI I (3 Materi)</strong> dan <strong>PARTISI II (2 Materi + Hasil)</strong>.
+          </p>
+        </div>
+
+        <!-- Quick Filter Pills for Part 1 (3 Items) & Part 2 (2 Items + Docs) -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="jumpToMateri(0)" id="partFilter1" class="px-3.5 py-1.5 rounded-full text-xs font-mono bg-espresso text-blush border border-blush/30 shadow transition">
+            PARTISI I (3 Materi)
+          </button>
+          <button onclick="jumpToMateri(3)" id="partFilter2" class="px-3.5 py-1.5 rounded-full text-xs font-mono bg-ivory/85 text-espresso hover:bg-white transition">
+            PARTISI II (2 Materi + Dok)
+          </button>
+        </div>
+      </div>
+
+      <!-- SPATIAL MUSEUM GALLERY CONTAINER (image_25d346.jpg Replica) -->
+      <div class="rounded-[38px] bg-gradient-to-b from-[#6B565C] via-[#5A474D] to-[#3B2E32] p-4 sm:p-8 shadow-2xl border border-white/25 relative overflow-hidden">
+        
+        <!-- Subtle Architectural Museum Room Perspective Walls & Floor Grid (Reference image_25d346.jpg) -->
+        <div class="absolute inset-0 pointer-events-none opacity-30">
+          <div class="absolute inset-x-12 top-0 bottom-24 border-x border-blush/25"></div>
+          <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/45 to-transparent" style="background-image: linear-gradient(to right, rgba(238,212,223,0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(238,212,223,0.12) 1px, transparent 1px); background-size: 64px 32px;"></div>
+        </div>
+
+        <!-- 5.1 FLOATING TOP SPATIAL BROWSER BAR (image_25d346.jpg Top Pill) -->
+        <div class="relative z-30 max-w-3xl mx-auto mb-4">
+          <div class="spatial-glass-museum rounded-full px-3 py-2 flex items-center justify-between gap-2 text-ivory">
+            <div class="flex items-center gap-1.5">
+              <button onclick="moveMateriCoverflow(-1)" title="Materi Sebelumnya" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center transition">
+                <i class="ph ph-caret-left text-sm font-bold"></i>
+              </button>
+              <button onclick="moveMateriCoverflow(1)" title="Materi Berikutnya" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center transition">
+                <i class="ph ph-caret-right text-sm font-bold"></i>
+              </button>
+            </div>
+
+            <div class="flex-1 max-w-md bg-black/25 rounded-full px-3.5 py-1 flex items-center justify-between text-xs font-mono border border-white/15">
+              <span class="text-blush/80 font-bold">N</span>
+              <span class="truncate text-ivory/95">
+                <i class="ph-fill ph-lock-simple text-[10px] mr-1 text-blush"></i>nurulzaahiya.space/CatatanPARTISI
+              </span>
+              <span id="materiPartBadgeTop" class="text-[10px] px-2 py-0.5 rounded-full bg-blush/20 text-blush">PARTISI I</span>
+            </div>
+
+            <button onclick="openMateriModal(activeMateriIdx)" title="Buka Materi Penuh" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center transition">
+              <i class="ph ph-arrows-out text-sm"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 5.2 STAGE AREA + FLOATING LEFT VERTICAL CONTROL PILL (image_25d346.jpg Left Pill) -->
+        <div class="relative z-20 flex items-center justify-center">
+          
+          <!-- Floating Left Vertical Glass Pill (Bookmark, Like Counter, Part Switcher) -->
+          <div class="hidden sm:flex flex-col items-center gap-3 spatial-glass-museum rounded-full py-3.5 px-2 text-ivory absolute left-1 md:left-3 z-30">
+            <button onclick="jumpToMateri(0)" title="PARTISI I (3 Materi)" class="w-9 h-9 rounded-full bg-white/15 hover:bg-blush hover:text-espresso flex items-center justify-center transition font-mono text-xs font-bold">
+              I
+            </button>
+            <button onclick="toggleMateriLike()" id="materiLikeBtn" title="Sukai Materi Ini" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 flex flex-col items-center justify-center transition">
+              <i id="materiHeartIcon" class="ph-fill ph-heart text-sm text-blush"></i>
+              <span id="materiLikeCount" class="text-[9px] font-mono leading-none mt-0.5">24</span>
+            </button>
+            <button onclick="jumpToMateri(3)" title="PARTISI II (2 Materi + Dok)" class="w-9 h-9 rounded-full bg-white/15 hover:bg-blush hover:text-espresso flex items-center justify-center transition font-mono text-xs font-bold">
+              II
+            </button>
+          </div>
+
+          <!-- 3D COVERFLOW STAGE (Swipeable Left/Right via Mouse Drag & Touch) -->
+          <div id="materiCoverflowStage" class="coverflow-stage relative w-full h-[430px] sm:h-[465px] flex items-center justify-center cursor-grab active:cursor-grabbing">
+            <!-- 3D Materi Cards rendered by JS -->
+          </div>
+        </div>
+
+        <!-- 5.3 BOTTOM FLOATING CAPSULE DOCK + PAGINATION DOTS (image_25d346.jpg Bottom Dock) -->
+        <div class="relative z-30 mt-3 flex flex-col items-center gap-3">
+          <div class="spatial-glass-museum text-ivory rounded-full px-3 py-2 flex items-center justify-between gap-3 sm:gap-5 max-w-lg w-full">
+            <button onclick="moveMateriCoverflow(-1)" aria-label="Geser Kiri" class="w-9 h-9 rounded-full bg-white/15 hover:bg-blush hover:text-espresso flex items-center justify-center transition shrink-0">
+              <i class="ph ph-caret-left text-base font-bold"></i>
+            </button>
+
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+              <img id="materiDockThumb" src="assets/hmsi.jpeg" alt="Thumb" class="w-10 h-10 rounded-full object-cover border border-white/50 shrink-0" />
+              <div class="min-w-0 flex-1">
+                <div id="materiDockTitle" class="font-display text-sm sm:text-base font-bold text-ivory truncate">
+                  Organisasi di Kampus (HMSI)
+                </div>
+                <div id="materiDockSub" class="font-mono text-[10px] text-blush truncate">
+                  PARTISI 1 • Materi 01/03
+                </div>
+              </div>
+            </div>
+
+            <button onclick="openMateriModal(activeMateriIdx)" title="Baca & Lihat Dokumentasi" class="w-9 h-9 rounded-full bg-blush text-espresso hover:bg-white flex items-center justify-center transition shrink-0 shadow">
+              <i class="ph-bold ph-magnifying-glass-plus text-sm"></i>
+            </button>
+
+            <button onclick="moveMateriCoverflow(1)" aria-label="Geser Kanan" class="w-9 h-9 rounded-full bg-white/15 hover:bg-blush hover:text-espresso flex items-center justify-center transition shrink-0">
+              <i class="ph ph-caret-right text-base font-bold"></i>
+            </button>
+          </div>
+
+          <!-- Pagination Dots Indicator (image_25d346.jpg) -->
+          <div id="materiPaginationDots" class="flex items-center gap-2"></div>
+        </div>
+      </div>
+    </section>
+
+   <!-- =========================================================
+         6. PEMUTAR MUSIK INTERAKTIF (SPOTIFY PLAYLIST EMBED)
+         ========================================================= -->
+    <section id="musik" class="scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-3 px-1">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-ivory/85">BAGIAN 06 // AUDIO &amp; SUASANA</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-ivory tracking-tight">
+            Pemutar <span class="font-serif italic font-normal text-blush">Lagu &amp; Melodi</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-ivory/90 mt-1">
+            Putar langsung playlist pilihan dari Spotify di bawah ini atau buka di aplikasi/situs Spotify.
+          </p>
+        </div>
+        <a
+          href="https://open.spotify.com/playlist/37i9dQZF1E8N22xhwQy39A?si=40ff635da8e54171"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-espresso text-blush font-mono text-xs border border-blush/25 hover:bg-burgundy hover:text-ivory transition shadow"
+        >
+          <span>Buka di Spotify</span>
+          <i class="ph-fill ph-arrow-up-right text-xs"></i>
+        </a>
+      </div>
+
+      <div class="paper-grain bg-espresso text-ivory rounded-[36px] p-5 sm:p-8 shadow-2xl border border-blush/25 relative overflow-hidden">
+        <div class="relative z-10 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono text-blush/90">
+            <span>SPOTIFY PLAYLIST · 37i9dQZF1E8N22xhwQy39A</span>
+            <span>SIAP DIPUTAR</span>
+          </div>
+
+          <iframe
+            style="border-radius:16px"
+            src="https://open.spotify.com/embed/playlist/37i9dQZF1E8N22xhwQy39A?utm_source=generator"
+            width="100%"
+            height="352"
+            frameborder="0"
+            allowfullscreen=""
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+            title="Spotify Playlist Embed"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. KONTAK & SOSIAL MEDIA (EDITORIAL FOOTER)
+         ========================================================= -->
+    <footer id="kontak" class="scroll-mt-24 pt-2">
+      <div class="paper-grain bg-blush rounded-[36px] p-6 sm:p-10 shadow-2xl border border-espresso/20 relative overflow-hidden">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          
+          <!-- Left Column: Editorial Invitation & Social Links -->
+          <div class="lg:col-span-6 space-y-5">
+            <span class="font-mono text-xs uppercase tracking-widest text-burgundy font-bold">BAGIAN 07 // KONTAK &amp; MEDIA SOSIAL</span>
+            <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-espresso leading-tight tracking-tight">
+              Mari terhubung &amp; <span class="font-serif italic font-normal text-burgundy">berkarya bersama.</span>
+            </h2>
+            <p class="text-sm sm:text-base text-espresso/85 leading-relaxed">
+              Temukan saya melalui kanal sosial media di bawah ini.
+            </p>
+
+            <!-- Active Social Media Links (Instagram, TikTok, GitHub) -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="https://www.instagram.com/nurlkhairi?jplx=MW9vaTN2bjZtc2Q0OA==" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-espresso text-ivory text-xs sm:text-sm font-medium hover:bg-burgundy transition flex items-center gap-2 shadow">
+                <i class="ph-fill ph-instagram-logo text-lg text-blush"></i>
+                <span>Instagram</span>
+              </a>
+              <a href="https://www.tiktok.com/@nurul.zaahiya?_r=1&_t=ZS-9Bl0mvHGaKk" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-espresso text-ivory text-xs sm:text-sm font-medium hover:bg-burgundy transition flex items-center gap-2 shadow">
+                <i class="ph-fill ph-tiktok-logo text-lg text-blush"></i>
+                <span>TikTok</span>
+              </a>
+              <a href="https://github.com/nurulzaahiya" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-espresso text-ivory text-xs sm:text-sm font-medium hover:bg-burgundy transition flex items-center gap-2 shadow">
+                <i class="ph-fill ph-github-logo text-lg text-blush"></i>
+                <span>GitHub</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Quick Note Card -->
+          <div class="lg:col-span-6">
+            <form onsubmit="handleQuickMessage(event)" class="bg-parchment rounded-3xl p-6 sm:p-7 shadow-xl border border-espresso/15 space-y-4">
+              <div class="flex items-center justify-between border-b border-espresso/10 pb-3">
+                <span class="font-hand text-2xl font-bold text-burgundy">Kirim Catatan Singkat ✉️</span>
+                <span class="font-mono text-[10px] text-espresso/60">RESPON CEPAT</span>
+              </div>
+
+              <div>
+                <label class="block font-mono text-[11px] uppercase text-espresso/75 mb-1">Nama Pengirim</label>
+                <input type="text" id="senderName" required placeholder="Contoh: Raka Pratama" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-espresso/15 text-sm focus:outline-none focus:border-burgundy" />
+              </div>
+
+              <div>
+                <label class="block font-mono text-[11px] uppercase text-espresso/75 mb-1">Email / Kontak</label>
+                <input type="email" id="senderEmail" required placeholder="nama@email.com" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-espresso/15 text-sm focus:outline-none focus:border-burgundy" />
+              </div>
+
+              <div>
+                <label class="block font-mono text-[11px] uppercase text-espresso/75 mb-1">Pesan atau Topik Kolaborasi</label>
+                <textarea id="senderMsg" rows="3" required placeholder="Halo Nurul, saya tertarik berdiskusi tentang..." class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-espresso/15 text-sm focus:outline-none focus:border-burgundy"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-3 rounded-full bg-espresso text-ivory font-medium text-sm hover:bg-burgundy transition flex items-center justify-center gap-2 shadow-md">
+                <i class="ph-fill ph-paper-plane-tilt text-blush"></i>
+                <span>Kirim Pesan ke Arsip</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Bottom Barcode & Copyright Strip -->
+        <div class="mt-8 pt-5 border-t border-espresso/15 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="barcode-stripes h-4 w-20"></div>
+            <span class="font-mono text-xs text-espresso/85">© 2026 Nurul Zaahiyatul Khairi.</span>
+          </div>
+          <a href="#beranda" class="px-4 py-1.5 rounded-full bg-ivory/85 hover:bg-white text-xs font-mono text-espresso transition flex items-center gap-1.5 border border-espresso/15">
+            <span>Kembali ke Atas</span>
+            <i class="ph ph-arrow-up"></i>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       FLOATING BOTTOM SPATIAL DOCK
+       ========================================================= -->
+  <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40">
+    <div class="spatial-glass rounded-full px-3 py-1.5 flex items-center gap-1.5 sm:gap-2 shadow-xl">
+      <a href="#beranda" title="Beranda" class="w-9 h-9 rounded-full hover:bg-white/80 flex items-center justify-center text-espresso transition">
+        <i class="ph ph-house text-lg"></i>
+      </a>
+      <a href="#tentang" title="Jurnal Tentang Saya" class="w-9 h-9 rounded-full hover:bg-white/80 flex items-center justify-center text-espresso transition">
+        <i class="ph ph-book-open-text text-lg"></i>
+      </a>
+      <a href="#riwayat" title="Map Riwayat" class="w-9 h-9 rounded-full hover:bg-white/80 flex items-center justify-center text-espresso transition">
+        <i class="ph ph-folders text-lg"></i>
+      </a>
+      <a href="#materi" title="Materi 3D Coverflow" class="px-3 h-9 rounded-full bg-espresso text-blush flex items-center gap-1.5 text-xs font-mono hover:bg-burgundy hover:text-ivory transition">
+        <i class="ph-fill ph-cube text-sm"></i>
+        <span>Materi</span>
+      </a>
+      <a href="#musik" title="Pemutar Lagu" class="w-9 h-9 rounded-full bg-blush hover:bg-white flex items-center justify-center text-burgundy transition">
+        <i class="ph-fill ph-music-notes text-lg"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: DETAIL MATERI & DOKUMENTASI FOTO (EXPAND FROM 3D STAGE)
+       ========================================================= -->
+  <div id="materiModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/75 backdrop-blur-md">
+    <div class="bg-parchment paper-grain rounded-[32px] max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-blush/50 relative space-y-5">
+      <div class="flex items-start justify-between gap-4 border-b border-espresso/15 pb-4">
+        <div>
+          <span id="mModalBadge" class="font-mono text-xs px-3 py-1 rounded-full bg-espresso text-blush font-bold">BAGIAN 1 • MATERI 01</span>
+          <h3 id="mModalTitle" class="font-display text-2xl sm:text-3xl font-extrabold text-espresso mt-2">Judul Materi</h3>
+        </div>
+        <button onclick="closeMateriModal()" class="w-9 h-9 rounded-full bg-espresso/10 hover:bg-espresso hover:text-ivory flex items-center justify-center transition shrink-0">
+          <i class="ph ph-x text-lg"></i>
+        </button>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden h-48 sm:h-60 bg-espresso relative">
+        <img id="mModalCover" src="" alt="Sampul Materi" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-transparent flex items-end p-4">
+          <p id="mModalQuote" class="font-serif italic text-xl text-blush"></p>
+        </div>
+      </div>
+
+      <div class="space-y-3 text-sm sm:text-base text-espresso/90 leading-relaxed">
+        <p id="mModalBody"></p>
+        <div id="mModalPoints" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2"></div>
+      </div>
+
+      <!-- Optional Photo Documentation Section (For Part 2: Materi 04 & 05) -->
+      <div id="mModalDocsSection" class="hidden pt-4 border-t border-espresso/15 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="font-hand text-2xl text-burgundy font-bold">Arsip Dokumentasi Kegiatan 📸</span>
+          <span class="font-mono text-[10px] text-espresso/60">DOKUMENTASI TERLAMPIR</span>
+        </div>
+        <div id="mModalDocsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+      </div>
+
+      <div class="pt-3 border-t border-espresso/10 flex items-center justify-between">
+        <div class="flex gap-2">
+          <button onclick="navigateMateriInsideModal(-1)" class="px-4 py-2 rounded-full bg-ivory border border-espresso/20 text-xs font-mono hover:bg-blush transition">
+            ← Sebelumnya
+          </button>
+          <button onclick="navigateMateriInsideModal(1)" class="px-4 py-2 rounded-full bg-ivory border border-espresso/20 text-xs font-mono hover:bg-blush transition">
+            Berikutnya →
+          </button>
+        </div>
+        <button onclick="closeMateriModal()" class="px-5 py-2 rounded-full bg-espresso text-ivory text-xs font-mono">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: DETAIL PROYEK
+       ========================================================= -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/75 backdrop-blur-md">
+    <div class="bg-parchment paper-grain rounded-[32px] max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-blush/50 relative space-y-5">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="modalCategory" class="font-mono text-xs px-3 py-1 rounded-full bg-blush text-burgundy font-bold">KATEGORI</span>
+          <h3 id="modalTitle" class="font-display text-2xl sm:text-3xl font-extrabold text-espresso mt-2">Judul Proyek</h3>
+        </div>
+        <button onclick="closeProjectModal()" class="w-9 h-9 rounded-full bg-espresso/10 hover:bg-espresso hover:text-ivory flex items-center justify-center transition">
+          <i class="ph ph-x text-lg"></i>
+        </button>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden h-52 sm:h-60 bg-espresso">
+        <img id="modalImage" src="" alt="Preview Proyek" class="w-full h-full object-cover" />
+      </div>
+
+      <p id="modalDesc" class="text-sm sm:text-base text-espresso/85 leading-relaxed"></p>
+
+      <div id="modalTags" class="flex flex-wrap gap-2"></div>
+
+      <div class="pt-3 border-t border-espresso/10 flex justify-end">
+        <button onclick="closeProjectModal()" class="px-5 py-2 rounded-full bg-espresso text-ivory text-xs font-mono">
+          Tutup Pratinjau
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: RINGKASAN CV
+       ========================================================= -->
+  <div id="cvModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/75 backdrop-blur-md">
+    <div class="bg-parchment paper-grain rounded-[32px] max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-blush/50 space-y-5">
+      <div class="flex items-center justify-between border-b border-espresso/15 pb-3">
+        <div>
+          <span class="font-mono text-[11px] text-burgundy font-bold">CURRICULUM VITAE // RINGKAS</span>
+          <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-espresso">Nurul Zaahiyatul Khairi</h3>
+        </div>
+        <button onclick="closeCvModal()" class="w-9 h-9 rounded-full bg-espresso/10 hover:bg-espresso hover:text-ivory flex items-center justify-center transition">
+          <i class="ph ph-x text-lg"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-sm text-espresso/85">
+        <p><strong>Program Studi:</strong> S1 Sistem Informasi</p>
+        <p><strong>Asal Sekolah:</strong> SMAN 7 Pontianak</p>
+        <p><strong>Keahlian Inti:</strong> UI/UX Design (Figma), Front-End Web (HTML, Tailwind CSS, JS), Analisis Proses Bisnis (DFD &amp; Dekomposisi Sistem), Pemrograman Python &amp; Git/GitHub.</p>
+        <p><strong>Karakter Kerja:</strong> Terstruktur, peka terhadap detail estetika editorial, komunikatif dalam tim, serta antusias mempelajari teknologi antarmuka interaktif.</p>
+      </div>
+
+      <div class="pt-3 flex items-center justify-between gap-3">
+        <button onclick="copyPortfolioUrl(); closeCvModal();" class="px-4 py-2.5 rounded-full bg-blush text-burgundy text-xs font-bold hover:bg-espresso hover:text-blush transition">
+          Salin Tautan Portofolio
+        </button>
+        <button onclick="closeCvModal()" class="px-5 py-2.5 rounded-full bg-espresso text-ivory text-xs font-mono">
+          Selesai
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       INTERACTIVE JAVASCRIPT ENGINE
+       ========================================================= -->
+  <script>
+    // 1. Toast Helper (No alert())
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      const text = document.getElementById('toastMessage');
+      text.textContent = msg;
+      banner.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        banner.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+
+    // Hero Search & Quick Play Helpers
+    function handleHeroSearch(e) {
+      e.preventDefault();
+      const q = document.getElementById('heroSearchInput').value.trim().toLowerCase();
+      if (!q) {
+        document.getElementById('musik').scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      const matchedSongIdx = playlistData.findIndex(s => s.title.toLowerCase().includes(q) || s.artist.toLowerCase().includes(q));
+      if (matchedSongIdx !== -1) {
+        selectSong(matchedSongIdx);
+        if (!isPlayingMusic) toggleMusicPlay();
+        document.getElementById('musik').scrollIntoView({ behavior: 'smooth' });
+        showToast(`Memutar lagu: ${playlistData[matchedSongIdx].title}`);
+        return;
+      }
+      const matchedMateriIdx = materiData.findIndex(m => m.title.toLowerCase().includes(q));
+      if (matchedMateriIdx !== -1) {
+        jumpToMateri(matchedMateriIdx);
+        document.getElementById('materi').scrollIntoView({ behavior: 'smooth' });
+        showToast(`Menampilkan materi: ${materiData[matchedMateriIdx].title}`);
+        return;
+      }
+      showToast(`Mencari "${q}" — menjelajahi arsip...`);
+      document.getElementById('musik').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function triggerHeroVoiceOrQuickPlay() {
+      playHeroFeaturedTrack();
+    }
+
+    function playHeroFeaturedTrack() {
+      if (!isPlayingMusic) {
+        toggleMusicPlay();
+      }
+      const label = document.getElementById('heroPlayNowLabel');
+      const icon = document.getElementById('heroPlayNowIcon');
+      if (label && icon) {
+        label.textContent = isPlayingMusic ? 'Playing Now' : 'Play Now';
+        icon.className = isPlayingMusic ? 'ph-fill ph-pause text-xs' : 'ph-fill ph-play text-xs ml-0.5';
+      }
+      showToast(isPlayingMusic ? `Memutar: ${playlistData[activeSongIdx].title}` : 'Pemutar musik dijeda');
+    }
+
+    // 2. Copy URL using execCommand fallback
+    function copyPortfolioUrl() {
+      const dummy = document.createElement('input');
+      dummy.value = 'https://nurulzaahiya.space';
+      document.body.appendChild(dummy);
+      dummy.select();
+      try {
+        document.execCommand('copy');
+        showToast('Tautan nurulzaahiya.space berhasil disalin!');
+      } catch (e) {
+        showToast('Tautan siap dibagikan: nurulzaahiya.space');
+      }
+      document.body.removeChild(dummy);
+    }
+
+    // 3. Spatial Browser History Navigation
+    const sectionOrder = ['beranda', 'tentang', 'riwayat', 'portofolio', 'materi', 'musik', 'kontak'];
+    let currentSectionIdx = 0;
+
+    function navigateHistory(dir) {
+      currentSectionIdx = (currentSectionIdx + dir + sectionOrder.length) % sectionOrder.length;
+      const targetId = sectionOrder[currentSectionIdx];
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+        updateActiveNav(targetId);
+      }
+    }
+
+    function updateActiveNav(id) {
+      document.getElementById('currentRouteLabel').textContent = '/' + id;
+      document.querySelectorAll('.nav-pill').forEach(pill => {
+        if (pill.dataset.nav === id) {
+          pill.classList.add('bg-espresso', 'text-ivory', 'shadow-sm');
+          pill.classList.remove('text-espresso/80');
+        } else {
+          pill.classList.remove('bg-espresso', 'text-ivory', 'shadow-sm');
+          pill.classList.add('text-espresso/80');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', () => {
+      const scrollPos = window.scrollY + 220;
+      sectionOrder.forEach((secId, idx) => {
+        const el = document.getElementById(secId);
+        if (el && el.offsetTop <= scrollPos && (el.offsetTop + el.offsetHeight) > scrollPos) {
+          currentSectionIdx = idx;
+          updateActiveNav(secId);
+        }
+      });
+    });
+
+    function toggleMobileDrawer() {
+      const drawer = document.getElementById('mobileDrawer');
+      drawer.classList.toggle('hidden');
+      drawer.classList.toggle('flex');
+    }
+
+    // 4. Open Scrapbook Spread Switcher
+    function switchScrapbookPage(pageIdx) {
+      const p0 = document.getElementById('scrapbookPage0');
+      const p1 = document.getElementById('scrapbookPage1');
+      const b0 = document.getElementById('sbBtn0');
+      const b1 = document.getElementById('sbBtn1');
+
+      if (pageIdx === 0) {
+        p0.classList.remove('hidden'); p0.classList.add('grid');
+        p1.classList.add('hidden'); p1.classList.remove('grid');
+        b0.className = 'sb-tab-btn px-4 py-1.5 rounded-full text-xs font-mono bg-espresso text-ivory shadow transition';
+        b1.className = 'sb-tab-btn px-4 py-1.5 rounded-full text-xs font-mono bg-ivory/80 text-espresso hover:bg-white transition';
+      } else {
+        p1.classList.remove('hidden'); p1.classList.add('grid');
+        p0.classList.add('hidden'); p0.classList.remove('grid');
+        b1.className = 'sb-tab-btn px-4 py-1.5 rounded-full text-xs font-mono bg-espresso text-ivory shadow transition';
+        b0.className = 'sb-tab-btn px-4 py-1.5 rounded-full text-xs font-mono bg-ivory/80 text-espresso hover:bg-white transition';
+      }
+    }
+
+    function inspectSwatch(label) {
+      document.getElementById('swatchLabel').textContent = label;
+    }
+
+    // 5. Stacked Physical Folder Switcher
+    const folderThemes = [
+      ['bg-blush', 'text-espresso'],
+      ['bg-parchment', 'text-espresso'],
+      ['bg-espresso', 'text-ivory']
+    ];
+    function selectHistoryFolder(idx) {
+      const container = document.getElementById('folderBodyContainer');
+      container.classList.remove('bg-blush', 'bg-parchment', 'bg-espresso', 'text-espresso', 'text-ivory');
+      container.classList.add(...folderThemes[idx]);
+
+      for (let i = 0; i < 3; i++) {
+        const tab = document.getElementById('folderTab' + i);
+        const content = document.getElementById('folderContent' + i);
+        if (i === idx) {
+          tab.classList.remove('translate-y-2', 'opacity-85');
+          tab.classList.add('translate-y-0', 'opacity-100');
+          content.classList.remove('hidden');
+        } else {
+          tab.classList.add('translate-y-2', 'opacity-85');
+          tab.classList.remove('translate-y-0', 'opacity-100');
+          content.classList.add('hidden');
+        }
+      }
+    }
+
+    // 6. Project Details Data & Modal
+    const projectsData = [
+      {
+        title: 'SunlyCare',
+        category: 'Bussiness Plan IT',
+        desc: 'Website yang dapat membantu penggunanya untuk memberikan informasi produk yang sesuai dengan kebutuhannya. Produk yang diinformasikan berupa produk perawatan perlindungan dari sinar UV karena melihat lapisan ozon bumi yang kian menipis.',
+        tags: ['Bussiness Plan', 'StartUp', 'Sinar UV'],
+        image: 'assets/sunly.jpeg'
+      },
+      {
+        title: 'Website Portofolio',
+        category: 'Web Pribadi',
+        desc: 'Website pribadi yang berisi sekilas tentang diri, riwayat pendidikan, pengalaman, dan karya. Menceritakan berbagai macam topik.',
+        tags: ['VS Code', 'Web'],
+        image: 'assets/w.png'
+     }
+    ];
+
+    function openProjectDetail(idx) {
+      const p = projectsData[idx];
+      document.getElementById('modalCategory').textContent = p.category;
+      document.getElementById('modalTitle').textContent = p.title;
+      document.getElementById('modalImage').src = p.image;
+      document.getElementById('modalDesc').textContent = p.desc;
+      document.getElementById('modalTags').innerHTML = p.tags.map(t => `<span class="px-3 py-1 rounded-full bg-blush text-espresso font-mono text-xs font-semibold">${t}</span>`).join('');
+      const modal = document.getElementById('projectModal');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('projectModal');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+    }
+
+    function openCvModal() {
+      const modal = document.getElementById('cvModal');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+    }
+
+    function closeCvModal() {
+      const modal = document.getElementById('cvModal');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+    }
+
+    // 7. SPATIAL 3D COVERFLOW MATERI & DOKUMENTASI (image_25d346.jpg)
+    // Strictly contains:
+    // - Bagian Pertama: 3 Sub-bagian Materi (index 0, 1, 2)
+    // - Bagian Kedua: 2 Sub-bagian Materi + Dokumentasi Foto (index 3, 4)
+    const materiData = [
+      {
+        num: '01',
+        part: 'PARTISI I • MATERI 01/03',
+        shortSub: 'PARTISI 1 • MATERI 01/03',
+        title: 'Organisasi di Kampus (HMSI)',
+        quote: 'Pemateri : Nabil Nur Fauzan',
+        cover: 'assets/hmsi.jpeg',
+        body: 'Materi pertama pada PARTISI I ini membahas HMSI atau Himpunan Mahasiswa Sistem Informasi yang dibentuk pada 23 Juli 2016, dan disahkan pada 22 September 2016. HMSI menjadi wadah bagi mahasiswa untuk menyalurkan kemampuan, minta dan bakat mereka dalam bidang akademik maupun non-akademik. Dalam organisasi tentunya memiliki struktur dan peran diantaranya ada badan pengawas, dewan pembimbing, ketua umum, sekertaris umum, bendahara umum, kadiv, dan juga staff. Nah organisasi tentunya memberi banyak manfaat seperti keterampilan berkomunikasi, mengajarkan kepemimpinan, bagaimana kerja tim, problem solving, hingga belajar manajemen waktu. Selain itu juga dapat memperluas jaringan mahasiswa, mulai dari angkatan, senior, alumni, hingga mitra eksternal.',
+        points: [
+          { title: 'VISI', desc: 'Menjadikan HMSI sebagai ruang yang inklusif dan kolaboratif dalam mengembangkan potensi serta mendorong inovasi demi menciptakan mahasiswa Sistem Informasi yang berdaya saing.' },
+          { title: 'MISI', desc: 'Wadah Pengembangan, Komunitas Sehat, Media Informasi, Kontribusi dan Inovasi.' }
+        ],
+        hasDocs: false,
+        docs: []
+      },
+      {
+        num: '02',
+        part: 'PARTISI I • MATERI 02/03',
+        shortSub: 'PARTISI 1 • MATERI 02/03',
+        title: 'Esensi Kaderisasi',
+        quote: 'Pemateri : Syukri Mar-Am',
+        cover: 'assets/p2.jpeg',
+        body: 'Materi kedua pada PARTISI I membahas tentang esensi dari kaderisasi, Kaderisasi memiliki esensi utama sebagai penentu arah dan orientasi, wadah untuk bertumbuh, serta sarana penjagaan nilai agar selalu selaras dengan visi HMSI maupun Program Studi Sistem Informasi (Sisfor). Secara kedudukan dan legitimasi, pelaksanaan kaderisasi ini berlandaskan pada Pedoman FMIPA UNTAN, Buku Pedoman HMSI, serta Gerbang Partisi sebagai gerbang awal prosesnya. Kelulusan dalam kegiatan Partisi sendiri memiliki keterkaitan erat dengan tahapan akademik selanjutnya, khususnya Seminar Proposal, karena berfungsi sebagai syarat administrasi jurusan, media verifikasi portofolio, sekaligus bentuk investasi pengembangan diri mahasiswa sejak awal masa perkuliahan. Dalam pelaksanaannya, alur umum kegiatan PARTISI terbagi ke dalam empat tahapan sistematis, yakni orientasi, pembinaan, evaluasi, dan pengukuhan. Seluruh rangkaian alur tersebut dirancang untuk membentuk profil kader berdaya di lingkungan Sistem Informasi yang memiliki empat karakter utama: integritas, ketangguhan, pola pikir solutif, serta jiwa kepemimpinan (leadership). Oleh karena itu, mahasiswa diharapkan mampu menjadikan PARTISI sebagai ruang belajar yang optimal guna bertransformasi menjadi mahasiswa yang aktif dan berkontribusi nyata.',
+        points: [
+          { title: 'Esensi Kaderisasi', desc: '1. Arah dan Orientasi; 2. Wadah Bertumbuh; 3. Penjagaan Nilai' },
+          { title: 'Gambaran Umum Alur PARTISI', desc: '1. Orientasi; 2. Pembinaan; 3. Evaluasi; 4. Pengukuhan' }
+        ],
+        hasDocs: false,
+        docs: []
+      },
+      {
+        num: '03',
+        part: 'PARTISI I • MATERI 03/03',
+        shortSub: 'PARTISI 1 • MATERI 03/03',
+        title: 'Budaya Kampus',
+        quote: 'Pemateri : Devi Gusmita, S.Kom.,M.Kom.',
+        cover: 'assets/untan.jpeg',
+        body: 'Materi ketiga pada PARTISI I berfokus Dalam konteks budaya kampus, Sistem Informasi (SI) dipahami sebagai perpaduan antara manusia, data, teknologi, dan prosedur yang saling terintegrasi untuk mengolah data menjadi informasi yang mendukung proses pengambilan keputusan. Bidang ini memiliki fokus yang berbeda dibandingkan dengan Teknik Komputer maupun Teknik Informatika yang cenderung mendalami aspek perangkat keras dan mesin secara lebih detail. Sebaliknya, Sistem Informasi lebih berorientasi pada aspek organisasi dan manusia dengan ruang lingkup pembelajaran yang mencakup fondasi teknologi, analisis dan perancangan sistem, manajemen serta tata kelola, bisnis digital, hingga pengelolaan data dan kecerdasan bisnis. Oleh karena itu, mahasiswa Sistem Informasi dibekali kemampuan untuk menguasai dua bahasa sekaligus, yakni bahasa teknologi dan bahasa bisnis, sebagai jembatan penghubung di dunia profesional. Keberhasilan seorang profesional di bidang Sistem Informasi tidak hanya bergantung pada penguasaan teknis, tetapi juga pada penerapan etika profesi yang kuat. Etika tersebut menuntut setiap individu untuk senantiasa menghindari tindakan yang merugikan orang lain, bersikap jujur dan dapat dipercaya, menghormati privasi, serta menjaga kerahasiaan data. Seluruh nilai etika dan keilmuan ini pada akhirnya tercermin dalam sikap sehari-hari di lingkungan akademik karena adab merupakan antarmuka utama yang menampilkan kualitas diri serta karakter seseorang di hadapan orang lain..',
+        points: [
+          { title: 'Adab Menghubungi Dosen', desc: 'Penerapan adab kepada dosen menjadi salah satu wujud nyata penghormatan dan kesantunan mahasiswa dalam berinteraksi di kampus. Ketika menghubungi atau mengirim pesan singkat maupun email kepada dosen, mahasiswa perlu memperhatikan waktu yang wajar di jam kerja,  menghindari mengirim pesan larut malam, saat hari libur besar, atau ketika dosen sedang mengajar kecuali dalam kondisi mendesak. Pesan sebaiknya diawali dengan salam dan sapaan yang hormat, dilanjutkan perkenalan identitas diri secara jelas (nama lengkap, NIM, serta program studi atau angkatan), menyampaikan maksud dengan bahasa yang sopan dan ringkas tanpa singkatan berlebihan, serta diakhiri ucapan terima kasih; apabila belum dibalas, berikan jeda waktu yang pantas sebelum menindaklanjutinya dengan nada yang tetap ramah.' },
+          { title: 'Adab Bertemu Dosen', desc: 'ementara itu, saat menemui dosen secara langsung, baik untuk bimbingan skripsi, konsultasi mata kuliah, maupun urusan administrasi mahasiswa perlu membuat janji terlebih dahulu dan memastikan kesepakatan waktu serta tempat pertemuan. Kehadiran sebaiknya tepat waktu atau sekitar 10–15 menit lebih awal dengan berpakaian rapi dan sopan sesuai aturan kampus, mengetuk pintu perlahan serta mengucapkan salam sebelum masuk, menunggu dipersilakan masuk atau duduk, menjaga sikap tubuh yang santun tanpa memainkan ponsel selama berdiskusi, mendengarkan dengan penuh perhatian, bersikap terbuka terhadap arahan, lalu menutup pertemuan dengan ucapan terima kasih, pamit dengan sopan, dan merapikan kembali tempat duduk atau barang yang digunakan.' }
+        ],
+        hasDocs: false,
+        docs: []
+      },
+      {
+        num: '04',
+        part: 'PARTISI II • MATERI 2.1',
+        shortSub: 'MATERI 2.1',
+        title: 'Public Speaking',
+        quote: 'Pemateri : Irwansyah',
+        cover: 'assets/ps.jpeg',
+        body: 'Materi pertama pada PARTISI II ini memuat rangkuman materi public speaking. Public speaking merupakan seni sekaligus teknik berkomunikasi di hadapan khalayak ramai yang bertujuan untuk menyampaikan gagasan, menginspirasi, serta memengaruhi sudut pandang maupun tindakan pendengar secara efektif. Keberhasilan dalam berbicara di depan umum dimulai dari kesiapan visual dan verbal, di mana penampilan yang rapi serta profesional menjadi kesan pertama yang membangun kredibilitas pembicara di mata audiens. Penampilan tersebut harus diimbangi dengan penggunaan tata bahasa yang terstruktur, jelas, dan sistematis agar audiens mudah mengikuti alur pemikiran yang disampaikan. Selain itu, kemampuan memberikan penekanan (stressing) pada kata-kata kunci atau poin penting melalui pengaturan intonasi, tempo, dan volume suara sangat diperlukan agar pesan utama tidak terdengar monoton serta mampu melekat kuat di ingatan pendengar.',
+        points: [
+          { title: 'Penguasaan Panggung', desc: 'Lebih jauh lagi, penguasaan teknik panggung dan bahasa tubuh memegang peranan krusial dalam menciptakan suasana yang nyaman dan meyakinkan. Ketika menggunakan mikrofon genggam (handheld mic), pembicara perlu memegangnya secara mantap dengan posisi yang tepat sekitar tiga hingga lima jari dari dagu atau mulut tanpa menutupi bagian kepala mikrofon agar suara terdengar jernih dan tidak teredam. Cara berpindah tempat atau langkah kaki di atas panggung pun harus diatur secara tenang, terarah, dan mantap sesuai transisi topik, sehingga pembicara tidak terlihat gelisah atau mondar-mandir tanpa tujuan. Seluruh elemen tersebut kemudian disempurnakan melalui kontak mata yang terjaga secara merata kepada audiens serta gerakan tangan (gesture) yang alami, terbuka, dan proporsional. Gerakan tangan yang selaras dengan alur pembicaraan berfungsi mempertegas makna kalimat dan membuat penyampaian terasa lebih hidup, ekspresif, serta tidak kaku. Ketika penampilan yang rapi, tata bahasa yang terstruktur, penekanan suara, teknik memegang mikrofon, langkah kaki yang mantap, kontak mata, dan gerakan tangan berpadu secara harmonis, audiens akan merasa nyaman, yakin, serta menaruh kepercayaan penuh terhadap pembicara maupun pesan yang disampaikannya.' },
+          { title: 'Tips agar tidak "eee.."', desc: 'Dapat dilakukan dengan evaluasi diri, misalnya saat tampil targetkan misal jatahnya hanya 5 kali saja. Jadi pada saat kita mengeluarkan "e..." maka langsung hitung, begitupun seterusnya. Makin lama maka jatahnya makin dikurangi agar lebih terbiasa dan memiliki motivasi untuk tidak mengulanginya lagi.' }
+        ],
+        hasDocs: true,
+        docs: []
+      },
+      {
+        num: '05',
+        part: 'PARTISI II • MATERI 2.2',
+        shortSub: 'MATERI 2.2',
+        title: 'Kompas Diri',
+        quote: 'Pemateri : Fitri Fazrika Sari',
+        cover: 'assets/mh.jpeg',
+        body: 'Materi kedua pada PARTISI II menyajikan materi kompas diri. Sebelum melangkah lebih jauh dalam perjalanan perkuliahan maupun pengembangan diri, setiap individu perlu berhenti sejenak untuk membaca peta dirinya sendiri agar tidak berjalan tanpa arah yang jelas. Kompas Pemetaan Potensi Diri hadir sebagai alat refleksi yang terstruktur untuk membantu mengenali kondisi internal secara jujur mulai dari titik balik atas kegagalan atau rasa insecure beserta hikmah yang dipetik, modal utama berupa kelebihan dan keahlian terbaik, ruang bertumbuh atas kelemahan yang perlu ditindaklanjuti, keberanian menembus batas terhadap keahlian yang selama ini dihindari melalui langkah kecil yang nyata, hingga arah tujuan berupa visi karier dalam lima tahun ke depan. Dengan memetakan kelima aspek tersebut secara utuh, proses pengembangan diri tidak lagi sekadar wacana atau rutinitas, melainkan menjadi kompas yang menuntun langkah secara sadar, terukur, dan bermakna.',
+        points: [
+          { title: 'Panduan Pengisian Kompas', desc: 'Kompas Pemetaan Potensi Diri memiliki panduan pengisian yang diawali dengan bagian Tengah (Titik Balik), yaitu menuliskan 1 kegagalan atau insecure terberatmu serta pelajaran positif yang kamu dapatkan dari hal tersebut. Bagian Utara (Modal Utama) meminta kamu untuk menuliskan 3 kelebihan, karakter positif, atau keahlian terbaikmu. Selanjutnya, bagian Selatan (Ruang Bertumbuh) diisi menggunakan format: "Saat ini saya belum bisa/berani [Kelemahan], maka langkah terdekat saya adalah [Tindakan]." Untuk bagian Timur (Menembus Batas), kamu perlu menuliskan 1 keahlian yang selama ini kamu hindari beserta 1 aksi paling sederhana yang akan kamu lakukan minggu depan untuk mulai mempelajarinya. Terakhir, bagian Barat (Arah Tujuan) diisi dengan menuliskan secara spesifik visi, target, atau mimpi kariermu untuk 5 tahun ke depan.' },
+          { title: 'Ingat!', desc: 'Orang yang paling tahu dan kenal tentang kamu adalah dirimu sendiri.' }
+        ],
+        hasDocs: true,
+        docs: [
+          {
+            img: src='assets/kompas.jpeg',
+            caption: 'Penjelasan Kompas Diri'
+          }
+        ]
+      }
+    ];
+
+    let activeMateriIdx = 0;
+    let materiLikes = 24;
+    let materiLikedByMe = false;
+
+    function toggleMateriLike() {
+      materiLikedByMe = !materiLikedByMe;
+      materiLikes += materiLikedByMe ? 1 : -1;
+      document.getElementById('materiLikeCount').textContent = materiLikes;
+      const icon = document.getElementById('materiHeartIcon');
+      icon.className = materiLikedByMe ? 'ph-fill ph-heart text-sm text-rose-400 scale-110 transition' : 'ph-fill ph-heart text-sm text-blush transition';
+      showToast(materiLikedByMe ? 'Materi ditambahkan ke favorit!' : 'Batal menyukai materi');
+    }
+
+    function renderMateriCoverflow() {
+      const stage = document.getElementById('materiCoverflowStage');
+      stage.innerHTML = '';
+
+      materiData.forEach((item, idx) => {
+        const offset = idx - activeMateriIdx;
+        const absOffset = Math.abs(offset);
+        const isCenter = offset === 0;
+
+        // Spatial 3D Museum Positioning (image_25d346.jpg)
+        const translateX = offset * (window.innerWidth < 640 ? 92 : 195);
+        const scale = isCenter ? 1 : Math.max(0.74, 1 - absOffset * 0.13);
+        const rotateY = offset * -18;
+        const zIndex = 25 - absOffset;
+        const opacity = absOffset > 2 ? 0 : (isCenter ? 1 : 0.82);
+
+        const card = document.createElement('div');
+        card.className = 'coverflow-card absolute w-[280px] sm:w-[355px] rounded-[28px] overflow-hidden shadow-2xl border border-white/45 bg-espresso text-ivory';
+        card.style.transform = `translateX(${translateX}px) scale(${scale}) rotateY(${rotateY}deg)`;
+        card.style.zIndex = zIndex;
+        card.style.opacity = opacity;
+
+        card.onclick = () => {
+          if (!isCenter) {
+            activeMateriIdx = idx;
+            renderMateriCoverflow();
+          }
+        };
+
+        card.innerHTML = `
+          <div class="relative h-56 sm:h-64 overflow-hidden">
+            <img src="${item.cover}" onerror="this.src='https://placehold.co/600x480/232323/EED4DF?text=Materi+${item.num}'" alt="${item.title}" class="w-full h-full object-cover pointer-events-none" />
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/35 to-black/20"></div>
+            
+            <!-- Top Spatial Glass Controls on Center Card (image_25d346.jpg) -->
+            <div class="absolute top-3.5 inset-x-3.5 flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md text-[10px] font-mono text-blush border border-white/15">
+                ${item.part}
+              </span>
+              ${isCenter ? `
+                <button onclick="event.stopPropagation(); openMateriModal(${idx})" class="px-3.5 py-1 rounded-full bg-white/80 hover:bg-white text-espresso text-xs font-semibold flex items-center gap-1.5 shadow-md transition backdrop-blur-md">
+                  <i class="ph-bold ph-arrows-out-simple text-xs"></i>
+                  <span>Expand</span>
+                </button>
+              ` : ''}
+            </div>
+
+            ${item.hasDocs ? `
+              <div class="absolute bottom-2.5 right-3.5 px-2.5 py-0.5 rounded-full bg-blush text-espresso font-mono text-[10px] font-bold flex items-center gap-1 shadow">
+                <i class="ph-fill ph-camera"></i>
+                <span>+1 Foto Dok</span>
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="p-5 space-y-2 bg-espresso/95 backdrop-blur-md">
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 class="font-display text-lg sm:text-xl font-bold text-ivory leading-snug">${item.title}</h3>
+              <span class="font-mono text-[10px] text-blush/70 shrink-0">#${item.num}</span>
+            </div>
+            <p class="font-serif italic text-base text-blush leading-snug">${item.quote}</p>
+            <div class="pt-1 flex items-center justify-between text-[10px] font-mono text-ivory/65">
+              <span>${item.hasDocs ? 'MATERI & DOKUMENTASI' : 'MATERI INTI'}</span>
+              <span class="text-blush">GESER / KLIK EXPAND</span>
+            </div>
+          </div>
+        `;
+
+        stage.appendChild(card);
+      });
+
+      // Sync Bottom Capsule Dock & Top Badge
+      const current = materiData[activeMateriIdx];
+      document.getElementById('materiDockThumb').src = current.cover;
+      document.getElementById('materiDockTitle').textContent = current.title;
+      document.getElementById('materiDockSub').textContent = current.shortSub;
+      document.getElementById('materiPartBadgeTop').textContent = activeMateriIdx < 3 ? 'BAG. I (3)' : 'BAG. II (2)';
+
+      // Sync Filter Buttons
+      const f1 = document.getElementById('partFilter1');
+      const f2 = document.getElementById('partFilter2');
+      if (activeMateriIdx < 3) {
+        f1.className = 'px-3.5 py-1.5 rounded-full text-xs font-mono bg-espresso text-blush border border-blush/30 shadow transition';
+        f2.className = 'px-3.5 py-1.5 rounded-full text-xs font-mono bg-ivory/85 text-espresso hover:bg-white transition';
+      } else {
+        f2.className = 'px-3.5 py-1.5 rounded-full text-xs font-mono bg-espresso text-blush border border-blush/30 shadow transition';
+        f1.className = 'px-3.5 py-1.5 rounded-full text-xs font-mono bg-ivory/85 text-espresso hover:bg-white transition';
+      }
+
+      // Sync Pagination Dots (image_25d346.jpg)
+      const dotsWrap = document.getElementById('materiPaginationDots');
+      dotsWrap.innerHTML = materiData.map((_, i) => `
+        <button onclick="jumpToMateri(${i})" aria-label="Pilih Materi ${i + 1}" class="h-1.5 rounded-full transition-all ${i === activeMateriIdx ? 'w-7 bg-blush' : 'w-1.5 bg-white/40 hover:bg-white/70'}"></button>
+      `).join('');
+    }
+
+    function moveMateriCoverflow(dir) {
+      activeMateriIdx = (activeMateriIdx + dir + materiData.length) % materiData.length;
+      renderMateriCoverflow();
+    }
+
+    function jumpToMateri(idx) {
+      activeMateriIdx = idx;
+      renderMateriCoverflow();
+    }
+
+    // Modal for Expanded Materi + Photo Documentation
+    function openMateriModal(idx) {
+      activeMateriIdx = idx;
+      renderMateriCoverflow();
+      const m = materiData[idx];
+      document.getElementById('mModalBadge').textContent = m.part;
+      document.getElementById('mModalTitle').textContent = m.title;
+      document.getElementById('mModalCover').src = m.cover;
+      document.getElementById('mModalQuote').textContent = m.quote;
+      document.getElementById('mModalBody').textContent = m.body;
+
+      document.getElementById('mModalPoints').innerHTML = m.points.map(pt => `
+        <div class="bg-ivory p-3.5 rounded-2xl border border-espresso/15">
+          <div class="font-mono text-xs font-bold text-burgundy">${pt.title}</div>
+          <p class="text-xs text-espresso/80 mt-1">${pt.desc}</p>
+        </div>
+      `).join('');
+
+      const docsSec = document.getElementById('mModalDocsSection');
+      const docsGrid = document.getElementById('mModalDocsGrid');
+      if (m.hasDocs && m.docs.length > 0) {
+        docsSec.classList.remove('hidden');
+        docsGrid.innerHTML = m.docs.map((d, dIdx) => `
+          <div class="polaroid-card ${dIdx % 2 === 0 ? '-rotate-1' : 'rotate-1'}">
+            <img src="${d.img}" onerror="this.src='https://placehold.co/500x380/EED4DF/232323?text=Dokumentasi'" alt="${d.caption}" class="w-full h-36 object-cover" />
+            <p class="font-hand text-lg text-espresso mt-2 leading-tight">${d.caption}</p>
+          </div>
+        `).join('');
+      } else {
+        docsSec.classList.add('hidden');
+        docsGrid.innerHTML = '';
+      }
+
+      const modal = document.getElementById('materiModal');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+    }
+
+    function closeMateriModal() {
+      const modal = document.getElementById('materiModal');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+    }
+
+    function navigateMateriInsideModal(dir) {
+      const nextIdx = (activeMateriIdx + dir + materiData.length) % materiData.length;
+      openMateriModal(nextIdx);
+    }
+
+    // 8. INTERACTIVE MUSIC PLAYER (COVERFLOW SWIPE + WEB AUDIO API SYNTHESIZER)
+    const playlistData = [
+      {
+        num: '01',
+        title: 'Late Night Coding (Lo-Fi Ambient)',
+        artist: "Nurul's Study Session • 78 BPM",
+        cover: 'https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=600&q=80',
+        notes: [261.63, 329.63, 392.00, 493.88, 392.00, 329.63], // Cmaj7 dreamy arpeggio
+        tempoMs: 560,
+        wave: 'sine'
+      },
+      {
+        num: '02',
+        title: 'Pink Y2K Daydream (Dreamy Synth)',
+        artist: 'Editorial Zine Beats • 92 BPM',
+        cover: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=600&q=80',
+        notes: [349.23, 440.00, 523.25, 659.25, 523.25, 440.00], // Fmaj7 bright chime
+        tempoMs: 460,
+        wave: 'triangle'
+      },
+      {
+        num: '03',
+        title: 'Pontianak Rain & Coffee (Soft Piano)',
+        artist: 'Khatulistiwa Dusk • 70 BPM',
+        cover: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80',
+        notes: [220.00, 261.63, 329.63, 392.00, 329.63, 261.63], // Am7 warm mellow
+        tempoMs: 640,
+        wave: 'sine'
+      },
+      {
+        num: '04',
+        title: 'Spatial Gallery Walk (Chill Melodies)',
+        artist: 'Museum Echoes • 84 BPM',
+        cover: 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=600&q=80',
+        notes: [293.66, 349.23, 440.00, 523.25, 440.00, 349.23], // Dm7 spatial calm
+        tempoMs: 510,
+        wave: 'triangle'
+      }
+    ];
+
+    let activeSongIdx = 0;
+    let isPlayingMusic = false;
+    let audioCtx = null;
+    let masterGain = null;
+    let noteTimer = null;
+    let clockTimer = null;
+    let noteStep = 0;
+    let elapsedSec = 0;
+    let currentVolume = 0.65;
+
+    function renderMusicCoverflow() {
+      const stage = document.getElementById('musicCoverflowStage');
+      stage.innerHTML = '';
+
+      playlistData.forEach((song, idx) => {
+        const offset = idx - activeSongIdx;
+        const absOffset = Math.abs(offset);
+        const isCenter = offset === 0;
+
+        const translateX = offset * (window.innerWidth < 640 ? 95 : 175);
+        const scale = isCenter ? 1 : Math.max(0.72, 1 - absOffset * 0.15);
+        const rotateY = offset * -22;
+        const zIndex = 20 - absOffset;
+        const opacity = absOffset > 2 ? 0 : (isCenter ? 1 : 0.65);
+
+        const card = document.createElement('div');
+        card.className = 'coverflow-card absolute w-[200px] sm:w-[230px] aspect-square rounded-[26px] overflow-hidden shadow-2xl border-2 ' + (isCenter ? 'border-blush' : 'border-white/20');
+        card.style.transform = `translateX(${translateX}px) scale(${scale}) rotateY(${rotateY}deg)`;
+        card.style.zIndex = zIndex;
+        card.style.opacity = opacity;
+
+        card.onclick = () => {
+          if (!isCenter) {
+            selectSong(idx);
+          } else {
+            toggleMusicPlay();
+          }
+        };
+
+        card.innerHTML = `
+          <img src="${song.cover}" onerror="this.src='https://placehold.co/400x400/6B424E/EFECE6?text=Track+${song.num}'" alt="${song.title}" class="w-full h-full object-cover pointer-events-none" />
+          <div class="absolute inset-0 bg-gradient-to-t from-espresso/90 via-espresso/20 to-transparent"></div>
+          
+          <!-- Vinyl Center Disc Badge -->
+          <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-espresso/80 border border-blush/50 flex items-center justify-center ${isCenter && isPlayingMusic ? 'animate-spin' : ''}" style="animation-duration: 5s;">
+            <div class="w-2.5 h-2.5 rounded-full bg-blush"></div>
+          </div>
+
+          <div class="absolute bottom-3 inset-x-3 text-left">
+            <span class="font-mono text-[10px] text-blush font-bold">TRACK ${song.num}</span>
+            <h4 class="font-display text-sm font-bold text-ivory leading-tight truncate">${song.title}</h4>
+          </div>
+        `;
+
+        stage.appendChild(card);
+      });
+
+      const currentSong = playlistData[activeSongIdx];
+      document.getElementById('songTrackBadge').textContent = `TRACK ${currentSong.num} / 0${playlistData.length}`;
+      document.getElementById('songTitleDisplay').textContent = currentSong.title;
+      document.getElementById('songArtistDisplay').textContent = currentSong.artist;
+    }
+
+    function moveSongCoverflow(dir) {
+      const next = (activeSongIdx + dir + playlistData.length) % playlistData.length;
+      selectSong(next);
+    }
+
+    function selectSong(idx) {
+      activeSongIdx = idx;
+      noteStep = 0;
+      elapsedSec = 0;
+      renderMusicCoverflow();
+      if (isPlayingMusic) {
+        restartSynthLoop();
+      }
+    }
+
+    function initWebAudio() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = currentVolume * 0.25;
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playSingleSynthNote() {
+      if (!audioCtx || !isPlayingMusic) return;
+      const track = playlistData[activeSongIdx];
+      const freq = track.notes[noteStep % track.notes.length];
+      noteStep++;
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const noteGain = audioCtx.createGain();
+
+      osc.type = track.wave;
+      osc.frequency.setValueAtTime(freq, now);
+
+      // Soft warm envelope
+      noteGain.gain.setValueAtTime(0.001, now);
+      noteGain.gain.exponentialRampToValueAtTime(0.35, now + 0.08);
+      noteGain.gain.exponentialRampToValueAtTime(0.001, now + (track.tempoMs / 1000) * 1.6);
+
+      osc.connect(noteGain);
+      noteGain.connect(masterGain);
+
+      osc.start(now);
+      osc.stop(now + (track.tempoMs / 1000) * 1.65);
+    }
+
+    function restartSynthLoop() {
+      clearInterval(noteTimer);
+      const track = playlistData[activeSongIdx];
+      playSingleSynthNote();
+      noteTimer = setInterval(playSingleSynthNote, track.tempoMs);
+    }
+
+    function toggleMusicPlay() {
+      initWebAudio();
+      isPlayingMusic = !isPlayingMusic;
+
+      const mainIcon = document.getElementById('mainPlayIcon');
+      const navIcon = document.getElementById('navAudioIcon');
+      const navLabel = document.getElementById('navAudioLabel');
+      const eqBadge = document.getElementById('audioVisualizerBadge');
+      const statusText = document.getElementById('audioStatusText');
+
+      if (isPlayingMusic) {
+        mainIcon.className = 'ph-fill ph-pause text-xl';
+        navIcon.className = 'ph-fill ph-pause text-xs text-blush';
+        navLabel.textContent = 'Playing';
+        eqBadge.classList.remove('eq-paused');
+        statusText.textContent = 'MEMUTAR MELODI';
+        restartSynthLoop();
+
+        clearInterval(clockTimer);
+        clockTimer = setInterval(() => {
+          elapsedSec++;
+          const mins = String(Math.floor(elapsedSec / 60)).padStart(2, '0');
+          const secs = String(elapsedSec % 60).padStart(2, '0');
+          document.getElementById('songCurrentTime').textContent = `${mins}:${secs}`;
+          const pct = ((elapsedSec % 60) / 60) * 100;
+          document.getElementById('songProgressBar').style.width = `${Math.max(8, pct)}%`;
+        }, 1000);
+      } else {
+        mainIcon.className = 'ph-fill ph-play text-xl ml-0.5';
+        navIcon.className = 'ph-fill ph-play text-xs text-blush';
+        navLabel.textContent = 'Lo-Fi Off';
+        eqBadge.classList.add('eq-paused');
+        statusText.textContent = 'DIJEDA';
+        clearInterval(noteTimer);
+        clearInterval(clockTimer);
+      }
+      renderMusicCoverflow();
+    }
+
+    function updateAudioVolume(val) {
+      currentVolume = val / 100;
+      if (masterGain && audioCtx) {
+        masterGain.gain.setValueAtTime(currentVolume * 0.25, audioCtx.currentTime);
+      }
+    }
+
+    // 9. UNIFIED SWIPE / DRAG GESTURE HELPER FOR BOTH 3D COVERFLOW STAGES
+    function attachSwipeGesture(elementId, onSwipeLeft, onSwipeRight) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      let startX = 0;
+      let isDown = false;
+
+      // Pointer / Mouse Events
+      el.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        isDown = true;
+        startX = e.clientX;
+        el.classList.add('is-dragging');
+      });
+
+      window.addEventListener('pointerup', (e) => {
+        if (!isDown) return;
+        isDown = false;
+        el.classList.remove('is-dragging');
+        const diffX = e.clientX - startX;
+        if (Math.abs(diffX) > 42) {
+          if (diffX < 0) onSwipeLeft(); // Dragged left -> next item
+          else onSwipeRight();          // Dragged right -> prev item
+        }
+      });
+    }
+
+    // Keyboard Left/Right Arrow support when viewing Materi or Music
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.key === 'ArrowRight') {
+        moveMateriCoverflow(1);
+      } else if (e.key === 'ArrowLeft') {
+        moveMateriCoverflow(-1);
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      renderMateriCoverflow();
+      renderMusicCoverflow();
+    });
+
+    // 10. Contact Form Submission
+    function handleQuickMessage(e) {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value;
+      showToast(`Terima kasih ${name}! Catatanmu telah tersimpan di arsip.`);
+      e.target.reset();
+    }
+
+    // Initialize all interactive stages on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMateriCoverflow();
+      renderMusicCoverflow();
+
+      attachSwipeGesture(
+        'materiCo verflowStage',
+        () => moveMateriCoverflow(1),
+        () => moveMateriCoverflow(-1)
+      );
+
+      attachSwipeGesture(
+        'musicCoverflowStage',
+        () => moveSongCoverflow(1),
+        () => moveSongCoverflow(-1)
+      );
+    });
+  </script>
+</body>
+</html>
